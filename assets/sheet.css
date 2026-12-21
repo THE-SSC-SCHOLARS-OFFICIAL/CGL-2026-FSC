@@ -2,7 +2,7 @@
    One question per A4 page. Same CSS is used by the browser (Print -> Save as PDF) and by WeasyPrint (tools/make_pdf.py).
    Page-fit: every .qpage has a fixed height; <body data-fit> script (browser) or make_pdf.py (WeasyPrint) raises the
    size tier t0..t6 of a page until its content fits, so nothing ever spills onto the next page. */
-@page { size: A4; margin: 9mm 10mm; }
+@page { size: A4; margin: 0; }
 :root{
   --ink:#111827; --ink2:#374151; --mute:#6b7280; --line:#e5e7eb;
   --blue:#1d4ed8; --blue-bg:#eff4ff; --orange:#ea580c; --orange-bg:#fff4ec; --green:#15803d; --green-bg:#eafaf0;
@@ -31,9 +31,9 @@ img{ max-width:100%; height:auto; }
 .qpage.t11{ --fs:6.2pt; --fs-opt:6.2pt; --fs-sol:6pt; --img:14mm; --gap:0.8mm; --lh:1.25; }
 
 /* ---- page frame ---- */
-.qpage{ position:relative; width:190mm; height:277mm; overflow:hidden; page-break-after:always; break-after:page;
-  background:#fff; border:0.3mm solid #e8ebf3; border-radius:3mm; padding:0; }
-.qpage:last-child{ page-break-after:auto; break-after:auto; }
+.qpage{ position:relative; width:210mm; height:296mm; overflow:hidden; page-break-after:always; break-after:page; page-break-inside:avoid; break-inside:avoid;
+  background:#fff; padding:9mm 10mm 0; }
+.qpage:last-of-type{ page-break-after:auto; break-after:auto; }
 .qpage::before{ content:""; position:absolute; left:0; top:0; width:100%; height:2.2mm;
   background:linear-gradient(90deg,#1d4ed8 0%,#6d28d9 45%,#ea580c 100%); }
 .qin{ padding:6.5mm 8mm 0 8mm; height:262mm; overflow:hidden; }
@@ -118,13 +118,14 @@ th,td{ border:0.25mm solid #cdd5e4; padding:.9mm 2mm; } th{ background:#eef2fb; 
 .nosol{ margin-top:var(--gap); font-size:7.6pt; color:var(--mute); font-style:italic; }
 
 /* ---- footer ---- */
-.qfoot{ position:absolute; left:8mm; width:174mm; bottom:3.4mm; display:table; border-top:0.25mm solid var(--line); padding-top:1.6mm; 
+.qfoot{ position:absolute; left:18mm; width:174mm; bottom:12mm; display:table; border-top:0.25mm solid var(--line); padding-top:1.6mm; 
   font-family:"JetBrains Mono",monospace; font-size:6.3pt; letter-spacing:.1em; color:var(--mute); text-transform:uppercase; }
 .qfoot .f1{ display:table-cell; } .qfoot .f2{ display:table-cell; text-align:right; font-weight:700; color:var(--blue); }
-.qpage.fitprobe .qfoot{ position:static; margin:3mm 8mm 0; }
+
 
 /* ---- cover / summary page ---- */
-.cover .qin{ padding:0; height:277mm; }
+.cover{ padding:0; }
+.cover .qin{ padding:0; height:296mm; }
 .cover .hero{ height:78mm; padding:13mm 12mm 0; color:#fff; background:linear-gradient(120deg,#0b1b4a 0%,#1d4ed8 55%,#6d28d9 100%); }
 .cover .hero .k{ font-family:"JetBrains Mono",monospace; font-weight:700; font-size:7pt; letter-spacing:.28em; text-transform:uppercase; color:#ffd88a; }
 .cover .hero h1{ margin:3mm 0 1.6mm; padding-right:52mm; font-family:"Space Grotesk","Inter",sans-serif; font-weight:700; font-size:20pt; line-height:1.15; color:#fff; }
@@ -158,11 +159,11 @@ th,td{ border:0.25mm solid #cdd5e4; padding:.9mm 2mm; } th{ background:#eef2fb; 
 /* ---- screen only (browser preview) ---- */
 @media screen{
   body{ background:#e9edf6; padding:70px 0 40px; }
-  .qpage{ margin:0 auto 14px auto; box-shadow:0 6px 28px rgba(15,23,42,.18); }
+  .qpage{ margin:0 auto 14px auto; border-radius:3mm; box-shadow:0 6px 28px rgba(15,23,42,.18); }
   .toolbar{ position:fixed; left:0; right:0; top:0; z-index:9; background:#0b1b4a; color:#fff; padding:10px 16px; font:600 13px/1.2 "Inter",Arial,sans-serif; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
   .toolbar .t{ flex:1 1 200px; font-size:12px; opacity:.85; font-weight:500; }
   .toolbar button{ border:0; border-radius:8px; padding:9px 16px; font:700 13px "Inter",Arial,sans-serif; cursor:pointer; background:#ffd88a; color:#0b1b4a; }
   .toolbar button.g{ background:rgba(255,255,255,.14); color:#fff; }
 }
 @media screen and (max-width:820px){ .qpage{ zoom:.42; } body{ padding-top:96px; } }
-@media print{ .toolbar{ display:none !important; } body{ padding:0; background:#fff; } .qpage{ border:0; border-radius:0; box-shadow:none; margin:0; } }
+@media print{ .toolbar{ display:none !important; } html,body{ margin:0; padding:0; background:#fff; } .qpage{ border:0; border-radius:0; box-shadow:none; margin:0; } }
