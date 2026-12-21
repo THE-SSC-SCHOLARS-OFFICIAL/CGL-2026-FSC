@@ -15,7 +15,7 @@ import re, sys, os, time
 PROBE_CSS = """<style id="probe">
 @page{size:210mm 261.5mm;margin:0 10mm}
 .toolbar{display:none!important}
-.qpage{height:auto!important;overflow:visible!important;border:0!important;width:190mm!important}
+.qpage{height:auto!important;overflow:visible!important;border:0!important;width:190mm!important;padding:0!important}
 .qin{height:auto!important;overflow:visible!important}
 .qfoot{display:none!important}
 </style>"""
